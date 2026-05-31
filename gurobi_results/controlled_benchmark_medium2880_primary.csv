@@ -1,0 +1,3 @@
+﻿method,scale,seed,horizon,task_probability,task_count,total_score,total_revenue,total_penalty,completed_tasks,overdue_tasks,pending_tasks,running_tasks,avg_path_length,vehicle_utilization,avg_charge_wait_time,avg_solve_time_ms,max_solve_time_ms,dispatch_jobs
+async_nearest_first,medium,42,2880,0.020000,337,143789.28,143852.28,63.00,330,0,0,7,226.71,0.9054,6.08,0.449,3.055,323
+gurobi_online_matching,medium,42,2880,0.020000,337,126013.52,129135.51,3121.99,293,37,0,7,300.01,0.9473,6.34,1.609,82.738,478

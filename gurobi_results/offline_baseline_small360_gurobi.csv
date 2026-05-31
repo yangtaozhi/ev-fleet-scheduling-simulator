@@ -1,0 +1,17 @@
+﻿solver,gurobi_offline
+scale,small
+seed,42
+horizon,360
+task_count,21
+vehicle_count,6
+assigned_count,6
+total_distance,2509.86
+estimated_score,3307.05
+
+vehicle_id,task_id,distance,finish_tick,estimated_score
+1,5,318.76,146,432.80
+2,10,326.97,267,440.93
+3,14,457.79,345,598.41
+4,11,510.34,316,661.02
+5,8,486.39,201,632.49
+6,15,409.61,362,541.41

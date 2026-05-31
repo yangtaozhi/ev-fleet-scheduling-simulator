@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+
+# IDE / editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python packaging / build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Test / coverage / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Logs and runtime temp files
+*.log
+*.tmp
+*.bak
+
+# Environment files with local secrets
+.env
+.env.*
+!.env.example
+
+# PyInstaller
+*.manifest
+*.spec.bak
+
+# Local database / cache artifacts
+*.sqlite
+*.sqlite3
+
+# Keep project documents, screenshots, figures, CSV results, and PPT assets trackable.

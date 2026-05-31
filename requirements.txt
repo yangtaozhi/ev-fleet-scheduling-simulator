@@ -1,0 +1,2 @@
+﻿pywebview>=5.1
+gurobipy>=13.0.0

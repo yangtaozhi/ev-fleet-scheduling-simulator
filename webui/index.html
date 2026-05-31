@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新能源物流车队智能调度平台</title>
+  <link rel="stylesheet" href="/assets/app.css?v=20260515-simple-comparison">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="brand-kicker">EV Dispatch Console</p>
+        <h1>新能源物流车队智能调度平台</h1>
+        <p class="brand-note">本地运行监控终端</p>
+      </div>
+
+      <nav class="nav-menu" aria-label="页面导航">
+        <button class="nav-link active" type="button" data-page-target="overview">运营总览</button>
+        <button class="nav-link" type="button" data-page-target="network">路网监测</button>
+        <button class="nav-link" type="button" data-page-target="analytics">运力调度</button>
+        <button class="nav-link" type="button" data-page-target="charging">补能调度</button>
+        <button class="nav-link" type="button" data-page-target="operations">任务明细</button>
+        <button class="nav-link" type="button" data-page-target="logs">运行日志</button>
+        <button class="nav-link" type="button" data-page-target="settings">系统配置</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-chip" id="sidebar-dispatcher-status" aria-live="polite">调度引擎状态加载中...</div>
+        <div class="status-chip subtle" id="sidebar-client-status" aria-live="polite">正在连接本地运行服务...</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">异步调度引擎 / 数字孪生运行环境 / 本地监控终端</p>
+          <h2 id="header-title">运营总览</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="action-btn primary" type="button" id="action-toggle">启动</button>
+          <button class="action-btn" type="button" id="action-step">单步</button>
+          <button class="action-btn" type="button" id="action-reset">重置</button>
+        </div>
+      </header>
+
+      <section class="hero-strip">
+        <div class="hero-card">
+          <span class="hero-label">运行状态</span>
+          <strong id="hero-runtime">加载中...</strong>
+        </div>
+        <div class="hero-card">
+          <span class="hero-label">运营时间</span>
+          <strong id="hero-time">--</strong>
+        </div>
+        <div class="hero-card">
+          <span class="hero-label">需求态势</span>
+          <strong id="hero-phase">--</strong>
+        </div>
+        <div class="hero-card">
+          <span class="hero-label">调度 / 补能策略</span>
+          <strong id="hero-dispatch">--</strong>
+        </div>
+      </section>
+
+      <main class="page-stack">
+        <section class="page active" data-page="overview">
+          <div class="grid two-one overview-top">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>运营核心指标</h3>
+                <p>汇总收益质量、需求负荷、车辆活跃度与异常风险，形成当前运行状态的快速判读口径。</p>
+              </div>
+              <div class="kpi-grid" id="overview-kpis"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>运行状态摘要</h3>
+                <p>归集时段特征、调度引擎状态与补能网络负载，提供平台运行态势的结构化说明。</p>
+              </div>
+              <div class="stat-list" id="overview-summary"></div>
+            </section>
+          </div>
+
+          <div class="grid two-one overview-bottom">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>任务流转趋势</h3>
+                <p>跟踪任务生成、执行、完成与超时规模变化，识别需求积压和处理能力的阶段性波动。</p>
+              </div>
+              <div class="chart-card" id="trend-chart"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>近期运行事件</h3>
+                <p>按时间序列记录任务生成、求解、调度与车辆状态变更，保留关键运行轨迹。</p>
+              </div>
+              <div class="log-list compact" id="overview-logs"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="network">
+          <div class="grid map-layout network-layout">
+            <div class="stack network-main">
+              <section class="panel map-panel">
+                <div class="panel-head">
+                  <h3>城市路网态势图</h3>
+                  <p>基于路网拓扑呈现仓库、任务节点、车辆位置与补能站点，刻画调度决策在空间网络中的实时作用位置。</p>
+                </div>
+                <div class="map-stage" id="network-map"></div>
+                <div class="legend-row" id="network-legend"></div>
+              </section>
+
+              <section class="panel network-hotspots-panel">
+                <div class="panel-head">
+                  <h3>需求热点片区</h3>
+                  <p>按活跃任务规模识别高需求区域，刻画订单压力在城市片区中的空间分布。</p>
+                </div>
+                <div class="rank-list" id="district-hotspots"></div>
+              </section>
+            </div>
+
+            <div class="stack network-side">
+              <section class="panel">
+                <div class="panel-head">
+                  <h3>路网运行摘要</h3>
+                  <p>汇总道路层级、车辆分布与补能压力，辅助判断路网承载状态和资源分布特征。</p>
+                </div>
+                <div class="stat-list" id="network-summary"></div>
+              </section>
+
+              <section class="panel dispatcher-monitor-panel">
+                <div class="panel-head">
+                  <h3>异步调度监控</h3>
+                  <p>监控调度引擎求解、计算窗口与分配结果，反映非阻塞调度机制的运行状态。</p>
+                </div>
+                <div id="dispatcher-monitor"></div>
+              </section>
+
+            </div>
+          </div>
+
+          <section class="panel network-events-panel">
+            <div class="panel-head">
+              <h3>路网事件</h3>
+              <p>聚合与任务、车辆、补能状态相关的关键日志，形成可追溯的运行记录。</p>
+            </div>
+            <div class="log-list compact" id="network-logs"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="analytics">
+          <div class="grid two-one">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>调度性能指标</h3>
+                <p>统计近期求解窗口内的响应耗时、分配成功率与状态过期情况，衡量调度引擎稳定性。</p>
+              </div>
+              <div id="scheduler-metrics"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>系统吞吐量</h3>
+                <p>区分近期窗口与累计口径，衡量任务生成、完成效率和队列积压变化。</p>
+              </div>
+              <div id="throughput-metrics"></div>
+            </section>
+          </div>
+
+          <div class="grid two-one">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>网络运行效率</h3>
+                <p>综合任务时效、车辆利用率与得分表现，评估调度网络整体运行质量。</p>
+              </div>
+              <div id="network-efficiency"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>补能网络指标</h3>
+                <p>量化站点活跃度、等待时间和压力离散程度，判断补能体系稳定性。</p>
+              </div>
+              <div id="charging-metrics"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>运行风险告警</h3>
+              <p>从任务积压、电量风险与站点压力中提取需要优先处置的运行问题。</p>
+            </div>
+            <div id="system-alerts"></div>
+          </section>
+
+          <section class="panel comparison-panel">
+            <div class="panel-head">
+              <h3>运力调度策略实时对比</h3>
+              <p>展示当前运行策略与后台影子策略的对比结果。</p>
+            </div>
+            <div id="dispatch-strategy-comparison"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="charging">
+          <div class="grid two-one charging-top">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>补能网络压力分布</h3>
+                <p>统计各站点占用、排队与在途车辆规模，评估补能资源的实时负载水平。</p>
+              </div>
+              <div class="chart-card pressure-chart" id="charging-chart"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>补能策略概览</h3>
+                <p>汇总当前补能策略下的站点压力、等待时间与车辆分流效果，评估策略适配性。</p>
+              </div>
+              <div class="stat-list" id="charging-summary"></div>
+            </section>
+          </div>
+
+          <section class="panel charging-bottom">
+            <div class="panel-head">
+              <h3>补能站点明细</h3>
+              <p>逐站核查容量占用、等待规模、在途车辆与压力等级，定位补能网络瓶颈。</p>
+            </div>
+            <div class="table-shell">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>站点</th>
+                    <th>占用</th>
+                    <th>排队</th>
+                    <th>在途</th>
+                    <th>压力</th>
+                    <th>等级</th>
+                    <th>等待</th>
+                  </tr>
+                </thead>
+                <tbody id="charging-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel comparison-panel">
+            <div class="panel-head">
+              <h3>补能调度策略实时对比</h3>
+              <p>展示当前补能策略与后台影子策略的对比结果。</p>
+            </div>
+            <div id="strategy-comparison"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="operations">
+          <div class="grid even operations-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>任务队列</h3>
+                <p>按风险优先级汇总任务状态、目标节点与截止时间，快速识别临期和异常订单。</p>
+              </div>
+              <div class="table-shell">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>任务</th>
+                      <th>状态</th>
+                      <th>节点</th>
+                      <th>重量</th>
+                      <th>截止 Tick</th>
+                      <th>剩余时间</th>
+                    </tr>
+                  </thead>
+                  <tbody id="task-table"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>车辆运力状态</h3>
+                <p>集中核查车辆任务、电量、位置与目标信息，判断运力供给和补能风险。</p>
+              </div>
+              <div class="table-shell">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>车辆</th>
+                      <th>状态</th>
+                      <th>电量</th>
+                      <th>节点</th>
+                      <th>任务</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vehicle-table"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="logs">
+          <section class="panel tall logs-layout">
+            <div class="panel-head">
+              <h3>异步事件日志</h3>
+              <p>记录运行推进、异步求解和调度指令下发过程，保留系统机制的完整运行记录。</p>
+            </div>
+            <div class="log-list" id="full-logs"></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="settings">
+          <div class="grid settings-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>系统运行配置</h3>
+                <p>调整场景规模、调度策略、补能策略与推进节奏，用于控制运行压力和策略对照条件。</p>
+              </div>
+              <form class="settings-form" id="settings-form">
+                <label>
+                  <span>场景规模</span>
+                  <select name="scale" id="field-scale"></select>
+                </label>
+
+                <label>
+                  <span>运力调度策略</span>
+                  <select name="dispatch_mode" id="field-dispatch-mode"></select>
+                </label>
+
+                <label>
+                  <span>补能调度策略</span>
+                  <select name="charge_policy" id="field-charge-policy"></select>
+                </label>
+
+                <label>
+                  <span>调度求解延迟</span>
+                  <input type="number" min="0" max="10" step="1" name="thinking_delay" id="field-thinking-delay">
+                </label>
+
+                <label>
+                  <span>单轮推进 Tick 数</span>
+                  <input type="number" min="1" max="10" step="1" name="ticks_per_cycle" id="field-ticks-per-cycle">
+                </label>
+
+                <label>
+                  <span>任务生成概率</span>
+                  <input type="number" min="0" max="1" step="0.005" name="task_probability" id="field-task-probability">
+                </label>
+
+                <div class="form-actions">
+                  <button class="action-btn primary" type="submit">应用配置</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="map-tooltip" class="map-tooltip hidden" role="tooltip"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <aside id="entity-details-panel" class="entity-details-panel hidden" aria-label="地图对象详情">
+    <div class="entity-panel-head">
+      <h3 id="entity-panel-title">详情</h3>
+      <button id="entity-panel-close" class="entity-panel-close" type="button" aria-label="关闭详情">×</button>
+    </div>
+    <div id="entity-panel-content" class="entity-panel-content"></div>
+  </aside>
+
+  <script src="/assets/app.js?v=20260515-simple-comparison"></script>
+</body>
+</html>
